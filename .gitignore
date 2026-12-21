@@ -1,0 +1,11 @@
+# Ignorar todo...
+*
+
+# ...excepto los archivos que necesita el lector
+!.gitignore
+!.gitattributes
+!Dockerfile
+!start.sh
+!README.md
+!LICENSE
+!*.gns3a
