@@ -6,6 +6,8 @@
 !.gitattributes
 !Dockerfile
 !start.sh
+!terminal
+!tint2rc
 !README.md
 !LICENSE
 !*.gns3a

@@ -1,0 +1,105 @@
+# Barra de tareas del nodo WinBox para GNS3 (tint2)
+# Botones "WinBox" y "Terminal" + lista de ventanas abiertas y minimizadas.
+
+#-------------------------------------
+# Fondos (se numeran en orden: 1, 2, 3...)
+
+# 1: panel
+rounded = 0
+border_width = 0
+background_color = #1c2533 100
+border_color = #000000 0
+
+# 2: botones
+rounded = 4
+border_width = 0
+background_color = #2a6db5 100
+border_color = #000000 0
+background_color_hover = #3a84d4 100
+background_color_pressed = #1f5a99 100
+
+# 3: ventana normal
+rounded = 4
+border_width = 1
+background_color = #2a3647 100
+border_color = #44546a 100
+background_color_hover = #34445a 100
+
+# 4: ventana activa
+rounded = 4
+border_width = 1
+background_color = #3b5a85 100
+border_color = #7aa6dc 100
+
+# 5: ventana minimizada
+rounded = 4
+border_width = 1
+background_color = #1c2533 100
+border_color = #44546a 100
+background_color_hover = #2a3647 100
+
+#-------------------------------------
+# Panel
+panel_items = PPT
+panel_size = 100% 34
+panel_margin = 0 0
+panel_padding = 6 4 6
+panel_background_id = 1
+panel_position = bottom center horizontal
+panel_layer = top
+panel_monitor = all
+panel_dock = 0
+wm_menu = 0
+autohide = 0
+strut_policy = follow_size
+
+#-------------------------------------
+# Lista de ventanas
+taskbar_mode = single_desktop
+taskbar_padding = 0 0 4
+taskbar_background_id = 0
+taskbar_name = 0
+taskbar_hide_inactive_tasks = 0
+
+task_text = 1
+task_icon = 1
+task_centered = 0
+task_maximum_size = 240 0
+task_padding = 6 2 6
+task_tooltip = 1
+task_font = DejaVu Sans 9
+task_font_color = #ffffff 100
+task_background_id = 3
+task_active_background_id = 4
+task_iconified_background_id = 5
+task_iconified_font_color = #9aa6b5 100
+
+# Clic izquierdo: mostrar u ocultar la ventana
+mouse_left = toggle_iconify
+mouse_middle = none
+mouse_right = none
+mouse_scroll_up = none
+mouse_scroll_down = none
+
+#-------------------------------------
+# Botón: abrir otro WinBox
+button = new
+button_text = WinBox
+button_lclick_command = winbox
+button_font = DejaVu Sans Bold 9
+button_font_color = #ffffff 100
+button_padding = 12 4
+button_background_id = 2
+button_centered = 1
+button_tooltip = Abrir una ventana nueva de WinBox
+
+# Botón: abrir una terminal
+button = new
+button_text = Terminal
+button_lclick_command = terminal
+button_font = DejaVu Sans Bold 9
+button_font_color = #ffffff 100
+button_padding = 12 4
+button_background_id = 2
+button_centered = 1
+button_tooltip = Terminal con ping, traceroute, mtr, dig, nc, tcpdump...

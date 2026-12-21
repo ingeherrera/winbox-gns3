@@ -1,0 +1,8 @@
+#!/bin/sh
+# Abre una terminal legible dentro del nodo WinBox para GNS3
+cd "$HOME" || cd /
+exec xterm -title "Terminal" \
+    -fa "DejaVu Sans Mono" -fs 11 \
+    -bg "#1e1e1e" -fg "#e6e6e6" \
+    -geometry 100x28 \
+    -e /bin/bash -l

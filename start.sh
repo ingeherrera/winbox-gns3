@@ -2,7 +2,8 @@
 # Arranque del nodo WinBox para GNS3:
 # 1) Si eth0 no tiene IP, le asigna una automática 169.254.x.x (como hace
 #    Windows), para que funcione la conexión por MAC sin configurar nada.
-# 2) Espera al servidor gráfico de GNS3, abre Openbox y mantiene WinBox abierto.
+# 2) Espera al servidor gráfico de GNS3 y abre Openbox, WinBox y la barra de
+#    tareas (con botones para abrir WinBox y una terminal).
 
 IFACE="eth0"
 
@@ -64,9 +65,14 @@ until xdpyinfo >/dev/null 2>&1; do
 done
 
 openbox &
+sleep 1
 
-# Si el estudiante cierra WinBox, se vuelve a abrir a los 2 segundos
+# Abre WinBox una vez al arrancar. Para abrir otro, o volver a abrirlo si se
+# cierra, está el botón "WinBox" de la barra inferior.
+winbox &
+
+# Barra de tareas: si se cae, se vuelve a iniciar. Además mantiene vivo el nodo.
 while true; do
-    winbox
-    sleep 2
+    tint2 -c /etc/winbox-gns3/tint2rc
+    sleep 1
 done

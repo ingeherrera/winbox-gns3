@@ -19,7 +19,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8
 
 # 1) Librerías gráficas que pide WinBox 4 (Qt sobre X11/xcb)
-# 2) Openbox: gestor de ventanas mínimo para mover y maximizar WinBox
+# 2) Openbox (gestor de ventanas), tint2 (barra de tareas) y xterm (terminal)
 # 3) Herramientas de red para practicar y para las pruebas del verificador
 RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates curl unzip \
@@ -28,7 +28,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libxcb-sync1 libxcb-xfixes0 libxcb-xinerama0 libxcb-xkb1 \
         libxkbcommon0 libxkbcommon-x11-0 libgl1 libegl1 \
         libfontconfig1 libfreetype6 libdbus-1-3 fonts-dejavu-core \
-        openbox x11-utils \
+        openbox tint2 xterm x11-utils \
         iproute2 iputils-ping traceroute mtr-tiny dnsutils \
         netcat-openbsd tcpdump python3 \
     && rm -rf /var/lib/apt/lists/*
@@ -45,7 +45,9 @@ RUN mkdir -p /opt/winbox \
     && echo "$WINBOX_VERSION" > /opt/winbox/VERSION
 
 COPY start.sh /usr/local/bin/start.sh
-RUN chmod +x /usr/local/bin/start.sh
+COPY terminal /usr/local/bin/terminal
+COPY tint2rc /etc/winbox-gns3/tint2rc
+RUN chmod +x /usr/local/bin/start.sh /usr/local/bin/terminal
 
 # GNS3 guarda los volúmenes de Docker dentro de la carpeta del proyecto:
 # así se conservan las sesiones y ajustes de WinBox entre reinicios del nodo.
