@@ -60,20 +60,27 @@ El nodo **WinBox-4.5** aparece entre los dispositivos finales.
 
 ## Uso
 
-1. Arrastra **WinBox-4.5** al proyecto y conéctalo a cualquier dispositivo MikroTik.
-2. Con el nodo apagado: **clic derecho > Edit config** para darle una IP. Por
-   ejemplo, para la red de fábrica de MikroTik:
+1. Arrastra **WinBox-4.5** al proyecto y conéctalo al switch o al router.
+2. Enciende el nodo y haz **doble clic**: se abre WinBox. Ya puedes entrar al
+   router por su dirección MAC, aunque todavía no tenga IP.
 
-   ```
-   auto eth0
-   iface eth0 inet static
-       address 192.168.88.10
-       netmask 255.255.255.0
-       gateway 192.168.88.1
-   ```
+**No necesitas configurar la red del nodo.** Si `eth0` no tiene IP, el nodo se
+asigna una automática del rango `169.254.x.x` (como hace Windows cuando no hay
+DHCP), suficiente para la conexión por MAC y el descubrimiento de vecinos.
 
-   O `iface eth0 inet dhcp` si el router entrega DHCP. Para entrar por MAC no
-   hace falta IP.
+**Si quieres una IP propia** (por ejemplo, para entrar por IP o hacer ping),
+apaga el nodo y usa **clic derecho > Edit config**:
+
+```
+auto eth0
+iface eth0 inet static
+    address 192.168.88.10
+    netmask 255.255.255.0
+    gateway 192.168.88.1
+```
+
+O `iface eth0 inet dhcp` si el router entrega DHCP. Si configuras tu propia IP,
+el nodo la respeta y no agrega la automática.
 3. Enciende el nodo y haz **doble clic**: se abre WinBox.
 
 Si cierras WinBox, se vuelve a abrir solo a los 2 segundos. Las sesiones y

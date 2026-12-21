@@ -9,7 +9,8 @@
     "status": "stable",
     "maintainer": "ingeherrera",
     "maintainer_email": "",
-    "usage": "ANTES de arrastrar el nodo, construye la imagen en la terminal de tu GNS3 VM con: docker build -t ingeherrera/winbox:4.5 https://github.com/ingeherrera/winbox-gns3.git\nDespués conecta el nodo al dispositivo MikroTik del laboratorio y haz doble clic para abrir WinBox por VNC. Para el direccionamiento: clic derecho > Edit config, con el nodo apagado. Si cierras WinBox, se vuelve a abrir solo.",
+    "usage": "ANTES de arrastrar el nodo, construye la imagen en la terminal de tu GNS3 VM con: docker build -t ingeherrera/winbox:4.5 https://github.com/ingeherrera/winbox-gns3.git\n
+			  Después conecta el nodo al switch o al router y haz doble clic para abrir WinBox por VNC. No hace falta configurar la red: si eth0 no tiene IP, el nodo se asigna una automática 169.254.x.x para entrar por MAC. Para una IP propia: clic derecho > Edit config, con el nodo apagado. Si cierras WinBox, se vuelve a abrir solo.",
     "docker": {
         "adapters": 1,
         "image": "ingeherrera/winbox:4.5",
