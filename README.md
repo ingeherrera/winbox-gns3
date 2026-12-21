@@ -29,7 +29,7 @@ Abre la terminal de la GNS3 VM (opción **Shell** del menú de la VM, o por SSH
 con el usuario `gns3` y contraseña `gns3`) y pega:
 
 ```bash
-docker build -t ingeherrera/winbox:4.5 https://github.com/ingeherrera/winbox-gns3.git
+docker build -t ingeherrera/winbox:4.5 https://github.com/ingeherrera/winbox-gns3.git#main
 ```
 
 Tarda unos minutos. Al terminar, comprueba que la imagen existe:
